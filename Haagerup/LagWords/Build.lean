@@ -5,7 +5,7 @@ Authors: Alin Galatan
 module
 
 public import Haagerup.LagCertificate
-meta import Haagerup.LagCertificate
+public meta import Haagerup.LagCertificate
 public meta import Lean.Elab.Term
 
 @[expose] public section

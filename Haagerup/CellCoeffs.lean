@@ -5,7 +5,7 @@ Authors: Alin Galatan
 module
 
 public import Haagerup.CellPacking
-meta import Haagerup.CellPacking
+public meta import Haagerup.CellPacking
 public meta import Lean.Elab.Term
 
 @[expose] public section

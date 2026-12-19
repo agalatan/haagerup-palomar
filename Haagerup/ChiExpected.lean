@@ -5,9 +5,9 @@ Authors: Alin Galatan
 module
 
 public import Haagerup.Data.OverlapData
-meta import Haagerup.Data.OverlapData
+public meta import Haagerup.Data.OverlapData
 public import Haagerup.ChiCheck
-meta import Haagerup.ChiCheck
+public meta import Haagerup.ChiCheck
 public meta import Lean.Elab.Term
 
 @[expose] public section

@@ -2,13 +2,13 @@
 module
 
 public import Haagerup.LagCertificate
-meta import Haagerup.LagCertificate
+public meta import Haagerup.LagCertificate
 public import Haagerup.ChiGammaBasic
-meta import Haagerup.ChiGammaBasic
+public meta import Haagerup.ChiGammaBasic
 public import Haagerup.CellCoeffs
-meta import Haagerup.CellCoeffs
+public meta import Haagerup.CellCoeffs
 public import Haagerup.Data.TCellData
-meta import Haagerup.Data.TCellData
+public meta import Haagerup.Data.TCellData
 public meta import Lean.Elab.Term
 
 @[expose] public section

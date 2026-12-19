@@ -2,7 +2,7 @@
 module
 
 public import Haagerup.ChiBatch
-meta import Haagerup.ChiBatch
+public meta import Haagerup.ChiBatch
 public meta import Lean.Elab.Term
 
 @[expose] public section

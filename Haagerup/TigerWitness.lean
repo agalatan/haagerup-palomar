@@ -5,13 +5,13 @@ Authors: Alin Galatan
 module
 
 public import Haagerup.TigerFast
-meta import Haagerup.TigerFast
+public meta import Haagerup.TigerFast
 public import Haagerup.TigerFinal
-meta import Haagerup.TigerFinal
+public meta import Haagerup.TigerFinal
 public import Haagerup.Data.TigerData
-meta import Haagerup.Data.TigerData
+public meta import Haagerup.Data.TigerData
 public import Haagerup.LagWords.Build
-meta import Haagerup.LagWords.Build
+public meta import Haagerup.LagWords.Build
 public meta import Lean.Elab.Term
 
 @[expose] public section
