@@ -1,0 +1,44 @@
+02  gamma-dagger: numerical value and exact rational enclosure
+==============================================================
+
+(a) gamma-dagger in floating point (mpmath, 50 digits)
+------------------------------------------------------
+  quadrature of cos^2 t / sqrt(1 + sin^2 t) on [0, pi/2] : 0.7119586597782638015124585488054
+  (pi/4) * 2F1(1/2, 1/2; 2; -1)                          : 0.7119586597782638015124585488054
+  accelerated alternating series sum (-1)^k r_k          : 0.7119586597782638015124585488054
+  1 / gamma-dagger                                       : 1.4045759346637420327739584715481
+  partial sums S_1999 and S_2000 bracket it              : [0.711958628532, 0.711958690993]
+  [ok] (floating point) quadrature and hypergeometric form agree to 40 digits
+  [ok] (floating point) accelerated series and quadrature agree to 40 digits
+  [ok] (floating point) the quadrature value lies between the partial sums S_1999 and S_2000
+  [ok] (floating point) the quadrature value lies inside the exact enclosure of part (b)
+
+(b) the algebraic enclosure (exact rational arithmetic)
+-------------------------------------------------------
+  [ok] (exact) the derivative coefficients cancel through degree 13
+  [ok] (exact) the remaining derivative has nonpositive sign on [-1,1]
+  P_14(1) = 65519688985081/53496602689536,  P_14(-1) = 46329417352481/53496602689536
+  q = 40545758045051663/73040694872113152 = 0.555111888188401995185603879059...
+  [ok] (exact) both endpoint values and q are positive
+  [ok] (exact) sqrt(2) < 1.41421357
+  3.14159265358979323846 < pi < 3.14159265358979323847  (Machin's formula, exact arithmetic)
+  q * pi_lo / (2 * 1.41421357 * P_14(-1)) >= 0.711958647819986942725601781891   (lower bound of gamma-dagger, rounded down)
+  q * pi_hi / (2 * P_14(1)) <= 0.711958666564311778189835192995   (upper bound of gamma-dagger, rounded up)
+  [ok] (exact) 0.711958633 < q * pi_lo / (2 * 1.41421357 * P_14(-1))
+  [ok] (exact) q * pi_hi / (2 * P_14(1)) < 0.711958683
+  1.40456 * 0.711958683 = 0.99998868779448  (140456 * 711958683 = 99998868779448)
+  [ok] (exact) 1.40456 * 0.711958683 < 1, hence 1.40456 < 1/gamma-dagger
+  [ok] (exact) 1.4045758 < 1/0.711958683 = 1.404575888851... and 1/0.711958633 = 1.404575987492... < 1.4045760, hence 1.4045758 < 1/gamma-dagger < 1.4045760
+  [ok] (exact) the certified slope c - delta exceeds the upper bound of gamma-dagger (c - delta - upper = 8.886709e-06)
+
+(c) Haagerup's bound of 1987, for orientation (floating point, mpmath, 50 digits)
+---------------------------------------------------------------------------------
+  s with phi(s) = pi (s + 1) / 8 : 0.81255785882147244232
+  gamma_H = phi(s)               : 0.71178980668499792911
+  1 / gamma_H                    : 1.4049091327357955355
+  [ok] (floating point) the residual of the equation is below 1e-40, and 0 < s < 1
+  [ok] (floating point) 0.7117898066 < gamma_H < 0.7117898067 and 1.4049091327 < 1/gamma_H < 1.4049091328
+  [ok] (floating point) 1.404898554746 < 1/gamma_H - 10^-5 (the upper bound of Heilman, Jones and Malavolta quoted in the paper)
+  [ok] (floating point) gamma_H < gamma-dagger: 1/gamma_H - 1/gamma-dagger = 0.000333198
+
+RESULT: all 17 checks passed

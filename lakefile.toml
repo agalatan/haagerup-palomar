@@ -1,0 +1,36 @@
+# Lean proof that the complex Grothendieck constant is strictly below Haagerup's value 1/γ†.
+#
+# A self-contained Lake package: it depends on Mathlib only, at the version pinned below and in
+# `lake-manifest.json`, with the Lean version of `lean-toolchain`.
+#
+#   lake exe cache get                                   # Mathlib's compiled files
+#   lake build --wfail Solution Haagerup HaagerupKernel  # proof libraries
+#   lake env lean Axioms.lean | python3 check_axioms.py  # audit the axiom report (standard axioms only)
+#
+# `HaagerupKernel` holds the executable checkers (integer and interval arithmetic; no Mathlib import);
+# `Haagerup` holds the mathematics, the certificate data and the theorems (`Haagerup.lean`).
+# The checkers are ordinary modules, not `precompileModules`: Lean's kernel evaluates them directly via
+# `decide +kernel`, with no `native_decide` assumptions (`native.txt` is empty), so the build needs no
+# C compiler.
+name = "haagerup"
+defaultTargets = ["HaagerupKernel", "Haagerup", "Solution", "Challenge"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "HaagerupKernel"
+globs = ["HaagerupKernel.*"]
+
+[[lean_lib]]
+name = "Haagerup"
+globs = ["Haagerup.*"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

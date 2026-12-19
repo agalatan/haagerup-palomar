@@ -1,0 +1,94 @@
+01  Certificate arithmetic (exact rational arithmetic)
+======================================================
+
+The parameters read from Haagerup/Parameters.lean (the paper's table of the six channels)
+-----------------------------------------------------------------------------------------
+  rotations of the smoothing: (c_theta, s_theta) = (23187/24245, 7084/24245), (s_eta, c_eta) = (87841/98209, 43920/98209)
+  channel 0: w = 855656321685 / 10^12, rho = 1037/1000, r_reg = 519/500, beta = 1/4, B = 2528814 / 10^6, tau = 50024 / 10^12
+  channel 1: w = 87304183672 / 10^12, rho = 1037/1000, r_reg = 4153/4000, beta = 1/4, B = 2507841 / 10^6, tau = 49816 / 10^12
+  channel 2: w = 156229336 / 10^12, rho = 103/100, r_reg = 259/250, beta = 1/5, B = 2919013 / 10^6, tau = 1785796 / 10^12
+  channel 3: w = 117021055 / 10^12, rho = 207/200, r_reg = 259/250, beta = 2/5, B = 1692090 / 10^6, tau = 110835 / 10^12
+  channel 4: w = 56415370682 / 10^12, rho = 109/100, r_reg = 1091/1000, beta = 2/5, B = 1658129 / 10^6, tau = 3 / 10^12
+  channel 5: w = 350873570 / 10^12, rho = 1037/1000, r_reg = 4153/4000, beta = 1/5, B = 3355048 / 10^6, tau = 57619 / 10^12
+  P_0 = (991 - 9 X) / 1000
+  Q_0 = -X
+  P_1 = (99 - X) / 100
+  Q_1 = -X
+  P_2 = (91987193366 - 494518221970 X + 403975324766 X^2 - 99055436 X^3 - 27080072 X^7 - 217490491 X^8 - 7730415 X^9 - 10946266 X^11 + 475570792 X^13 + 8681386426 X^14) / 10^12
+  R_3 = (980543369477 - 19456630523 X) / 10^12
+  R_4 = (930767036298 - 69232963702 X) / 10^12
+  P_5 = (963782504048 - 7609745775 X - 26371854429 X^3 + 2235895748 X^12) / 10^12
+  Q_5 = -X
+  c = 711974258589 / 10^12, head cap = 6657850 / 10^12, delta = 6705314847032059049 / 10^24
+
+Weights
+-------
+  w_0 = 171131264337/200000000000 = 0.855656321685
+  w_1 = 10913022959/125000000000 = 0.087304183672
+  w_2 = 19528667/125000000000 = 0.000156229336
+  w_3 = 23404211/200000000000 = 0.000117021055
+  w_4 = 28207685341/500000000000 = 0.056415370682
+  w_5 = 35087357/100000000000 = 0.000350873570
+  [ok] (exact) every weight is positive
+  [ok] (exact) the weights sum to 1 (sum = 1)
+  weight of the smoothed channels 0, 1, 5 : 0.943311378927
+  weight of the reflected channels 3, 4   : 0.056532391737
+
+Preprocessors: sum of the absolute values of the coefficients
+-------------------------------------------------------------
+  [ok] (exact) l1 norm of p0Q = 1 <= 1
+  [ok] (exact) l1 norm of q0Q = 1 <= 1
+  [ok] (exact) l1 norm of p1Q = 1 <= 1
+  [ok] (exact) l1 norm of q1Q = 1 <= 1
+  [ok] (exact) l1 norm of p2Q = 1 <= 1
+  [ok] (exact) l1 norm of r3Q = 1 <= 1
+  [ok] (exact) l1 norm of r4Q = 1 <= 1
+  [ok] (exact) l1 norm of p5Q = 1 <= 1
+  [ok] (exact) l1 norm of q5Q = 1 <= 1
+  value at X = -1 (used for the alternating sums):
+    p0Q(-1) = 1
+    p1Q(-1) = 1
+    p2Q(-1) = 499306938717/500000000000
+    r3Q(-1) = 1
+    r4Q(-1) = 1
+    p5Q(-1) = 1
+
+The two rotations of the smoothing
+----------------------------------
+  [ok] (exact) ctQ^2 + stQ^2 = 1
+  [ok] (exact) seQ^2 + ceQ^2 = 1
+
+Tail inequalities  B_p * rho_p^-(4K+6) <= tau_p^2 * (1 - rho_p^-4),  K = 250, 4K + 6 = 1006
+-------------------------------------------------------------------------------------------
+  (CertCheck.lean states it with the exponent 2*(2*251+1) = 1006: the tail starts at k = 251.)
+  [ok] (exact) channel 0: rho = 1037/1000, B = 2.528814, tau = 5.002400e-08; lhs/rhs = 9.999034e-01
+        sqrt(B rho^-1006 / (1 - rho^-4)) <= 5.002159e-08 (rounded up)
+  [ok] (exact) channel 1: rho = 1037/1000, B = 2.507841, tau = 4.981600e-08; lhs/rhs = 9.999086e-01
+        sqrt(B rho^-1006 / (1 - rho^-4)) <= 4.981373e-08 (rounded up)
+  [ok] (exact) channel 2: rho = 103/100, B = 2.919013, tau = 1.785796e-06; lhs/rhs = 9.999976e-01
+        sqrt(B rho^-1006 / (1 - rho^-4)) <= 1.785794e-06 (rounded up)
+  [ok] (exact) channel 3: rho = 207/200, B = 1.692090, tau = 1.108350e-07; lhs/rhs = 9.999525e-01
+        sqrt(B rho^-1006 / (1 - rho^-4)) <= 1.108324e-07 (rounded up)
+  [ok] (exact) channel 4: rho = 109/100, B = 1.658129, tau = 3.000000e-12; lhs/rhs = 1.411136e-14
+        sqrt(B rho^-1006 / (1 - rho^-4)) <= 3.563738e-19 (rounded up)
+  [ok] (exact) channel 5: rho = 1037/1000, B = 3.355048, tau = 5.761900e-08; lhs/rhs = 9.999201e-01
+        sqrt(B rho^-1006 / (1 - rho^-4)) <= 5.761670e-08 (rounded up)
+  [ok] (exact) 1 < rho_p < r_reg,p and 0 < beta_p < 1 for every channel (beta_p is jCertQ in the Lean file)
+
+Assembly
+--------
+  head cap            = 133157/20000000000 = 6.657850e-06
+  sum_p w_p tau_p     = 47464847032059049/1000000000000000000000000 = 4.746484e-08
+  delta (Parameters)  = 6705314847032059049/1000000000000000000000000 = 6.70531484e-06
+  [ok] (exact) head cap + sum_p w_p tau_p = delta, exactly
+  c                   = 711974258589/1000000000000 = 0.711974258589
+  c - delta           = 711967553274152967940951/1000000000000000000000000
+                      = 0.711967553274152967940951000000
+  1 / (c - delta)     = 1000000000000000000000000/711967553274152967940951
+                      = 1.404558389495786683516696477262
+  [ok] (exact) 0 < delta < c
+  1 / (c - delta) rounded up to 5 decimals = 1.40456
+  [ok] (exact) 1 / (c - delta) <= 1.40456 (the bound of the main theorem)
+  [ok] (exact) c - delta > 1 / 1.40456, strictly
+
+RESULT: all 24 checks passed

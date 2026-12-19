@@ -1,0 +1,119 @@
+version: "v0.4"
+project:
+  name: "Haagerup’s value is a strict upper bound for the complex Grothendieck constant"
+  description: >-
+    How much can a complex matrix pairing grow when scalars in the unit disk
+    are replaced by vectors in the unit ball of a complex inner product space?
+    For every finite complex matrix, if B bounds the absolute scalar pairing
+    then B ≥ 0 and qB bounds the absolute vector pairing, where
+    q = 10²⁴ / 711967553274152967940951. Taking the infimum over admissible
+    factors gives 1 ≤ K_G(ℂ) ≤ q < 1.40456 < 1/γ†, where γ† is the integral
+    of cos²(t)/√(1 + sin²(t)) from 0 to π/2. This rules out the value
+    1/γ† suggested by Haagerup. The proof combines six Gaussian rounding
+    schemes and checks the numerical estimates in Lean.
+  authors: [Alin Galatan]
+  responsible_maintainers: [Alin Galatan]
+  license: Apache-2.0
+classification:
+  arxiv: [math.FA]
+  msc2020: [46B28, 46B07, 60G15, 65G30, 68V20]
+sources:
+  - title: "Haagerup's Value Is a Strict Upper Bound for the Complex Grothendieck Constant"
+    authors: [Alin Galatan]
+    type: paper
+    id: "10.5281/zenodo.25415809"
+    location: "https://doi.org/10.5281/zenodo.25415809"
+    relationship: formalizes
+    author_endorsement: participated
+    license: CC-BY-4.0
+    note: >-
+      Version 2, Theorems 1.1 and 5.1 and Computation 7(4). Section 1.1 gives
+      the matrix formulation. Appendix B relates the proof to the Lean package.
+  - title: "A new upper bound for the complex Grothendieck constant"
+    authors: [U. Haagerup]
+    type: paper
+    location: "Israel Journal of Mathematics 60 (1987), no. 2, 199–224, especially p. 202"
+    relationship: background
+    note: "The suggested value 1/γ† is smaller than the upper bound proved in that paper."
+  - title: "Sharper bounds for the complex Grothendieck constant"
+    authors: [S. Heilman, C. Jones, G. Malavolta]
+    type: paper
+    location: "https://arxiv.org/abs/2609.25462"
+    relationship: background
+    note: >-
+      Prior complex upper bound. Galatan’s Section 1.4 explains the use of
+      kernel mixtures, control of the nonlinear remainder and Laguerre expansions.
+  - title: "The Grothendieck constant is strictly smaller than Krivine's bound"
+    authors: [M. Braverman, K. Makarychev, Y. Makarychev, A. Naor]
+    type: paper
+    location: "Forum of Mathematics, Pi 1 (2013), e4"
+    relationship: background
+    note: "Two-coordinate Gaussian rounding in the real case inspired the reflected pair in the complex proof."
+related_formalizations:
+  - id: "https://github.com/agalatan/grothendieck-lean/tree/64491df7ca247c4e2da43264ee5936947a2b02b4/haagerup-article/anc"
+    relationship: adapts
+    note: >-
+      The accompanying Lean development supplies the proof and certificate
+      data. This repository includes that development and presents its main
+      bound in a separate Challenge using the closed unit balls directly.
+  - id: "https://github.com/agalatan/grothendieck-lean"
+    relationship: other
+    note: >-
+      The larger project gives a smaller upper bound using a different
+      certificate. Its bounds are outside this comparison.
+status:
+  scope: >-
+    The two statements cover the matrix inequality with the exact rational
+    factor and the strict comparison with Haagerup’s candidate. They leave
+    the exact value of the complex Grothendieck constant open. The comparison
+    does not include the paper’s separate results on limitations of particular
+    rounding schemes or approximation by unimodular maps.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [Anthropic Claude, OpenAI GPT, Google Gemini]
+      framework: "Lean 4 and Mathlib"
+      tool_setup: >-
+        As described in the paper’s AI disclosure, these systems helped
+        develop the argument, search for the certificate, formalize the proof
+        and edit the manuscript.
+    - method: agent
+      models: [OpenAI Codex]
+      framework: "Lean 4 and Mathlib"
+      tool_setup: >-
+        Codex prepared the Palomar statement and solution files, adapted the
+        proof package and drafted the documentation.
+  notes: >-
+    Alin Galatan directed the work and takes responsibility for it.
+    The manuscript combines human and AI writing. The author has checked
+    and understood some parts of the work.
+fidelity:
+  divergences: >-
+    The matrix statement quantifies over all scalar upper bounds B instead
+    of naming a supremum. Taking B equal to the scalar supremum recovers
+    the paper’s inequality. Zero scalars force B ≥ 0 even for matrices with
+    zero rows or columns, which are also allowed. The infimum uses spaces
+    in Lean’s Type 0. The matrix theorem works in any universe. A finite
+    span suffices, so completeness is unnecessary. The second statement
+    adds the elementary lower bound from the matrix [1] and retains the
+    exact rational factor before rounding.
+review:
+  status: agent-reviewed
+  notes: >-
+    AI agents compared the proposed statements with the article and its
+    accompanying Lean declarations. This review does not establish priority
+    or constitute peer review.
+alignment:
+  namespace: Grothendieck
+  statements:
+    - source: "Section 1.1, Theorem 5.1 (bound) and Computation 7(4)"
+      lean: Grothendieck.matrix_bound
+      module: Solution
+      status: proved
+    - source: "Theorems 1.1 and 5.1 with the elementary lower bound"
+      lean: Grothendieck.haagerup_bound
+      module: Solution
+      status: proved
